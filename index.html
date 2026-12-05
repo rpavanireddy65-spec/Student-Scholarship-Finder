@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScholarFind - Student Scholarship Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎓 ScholarFind</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#finder">Find Scholarships</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Find the Right Scholarship for Your Future</h1>
+        <p>Discover scholarship opportunities that match your education
+           and eligibility.</p>
+        <a href="#finder" class="hero-btn">Find Scholarships</a>
+    </div>
+</section>
+
+<section class="finder" id="finder">
+
+    <h2>🔍 Find Your Scholarship</h2>
+    <p>Enter your details to discover matching opportunities.</p>
+
+    <div class="form-container">
+
+        <label>Student Name</label>
+        <input type="text" id="studentName"
+               placeholder="Enter your name">
+
+        <label>Education Level</label>
+        <select id="education">
+            <option value="">Select Education</option>
+            <option value="School">School</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Undergraduate">Undergraduate</option>
+            <option value="Postgraduate">Postgraduate</option>
+        </select>
+
+        <label>State</label>
+        <select id="state">
+            <option value="">Select State</option>
+            <option value="Andhra Pradesh">Andhra Pradesh</option>
+            <option value="Telangana">Telangana</option>
+            <option value="Karnataka">Karnataka</option>
+            <option value="Tamil Nadu">Tamil Nadu</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Category</label>
+        <select id="category">
+            <option value="">Select Category</option>
+            <option value="General">General</option>
+            <option value="OBC">OBC</option>
+            <option value="SC">SC</option>
+            <option value="ST">ST</option>
+            <option value="EWS">EWS</option>
+            <option value="All">Other / Not specified</option>
+        </select>
+
+        <label>Annual Family Income (₹)</label>
+        <input type="number" id="income"
+               placeholder="Enter annual family income">
+
+        <button onclick="findScholarships()">
+            Find Scholarships
+        </button>
+
+    </div>
+
+</section>
+
+<section class="results">
+
+    <h2>Available Scholarships</h2>
+
+    <p id="resultCount">Search to find scholarships.</p>
+
+    <div id="scholarshipResults" class="scholarship-grid"></div>
+
+</section>
+
+<section class="about" id="about">
+    <h2>About ScholarFind</h2>
+    <p>
+        ScholarFind is a student-friendly platform designed to help
+        students discover educational financial assistance.
+        It makes scholarship searching easier by matching opportunities
+        with student eligibility details.
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 ScholarFind | Student Scholarship Finder</p>
+    <p>Empowering Education Through Opportunities 🎓</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
